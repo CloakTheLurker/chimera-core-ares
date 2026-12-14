@@ -15,10 +15,17 @@ name: chimera waterbox core
 # tests/firmware and tests/local populated to prove those.
 
 on:
+  # Documentation-only changes do not need the build and tests.
   pull_request:
     branches: [ "main" ]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
   push:
     branches: [ "main" ]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
   workflow_dispatch:
   schedule:
     # 04:00 UTC. A nightly is published only when main moved since the last one;
